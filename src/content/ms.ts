@@ -55,7 +55,7 @@ export const ms: SiteContent = {
     whatsappPrefill: "Hai Renaskah, saya ingin bertanya tentang servis Proofreading/Formatting.",
     proofQuote: {
       text: "IPSis baru maklumkan thesis telah mengikut format yang ditetapkan. Terima kasih atas bantuan.",
-      attribution: "Klien pascasiswazah, melalui WhatsApp",
+      attribution: "Dr Azrul, bekas klien Renaskah 2024",
     },
   },
   trustBar: {
