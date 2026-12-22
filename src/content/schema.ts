@@ -205,9 +205,11 @@ export interface PriceCalculatorContent {
   proofreadingTab: string;
   documentTypeLabel: string;
   documentTypes: string[];
-  pagesLabel: string;
+  /** Precedes the highlighted unit, which changes with the service tab. */
+  quantityLead: string;
+  pagesUnit: string;
   pagesPlaceholder: string;
-  wordsLabel: string;
+  wordsUnit: string;
   wordsPlaceholder: string;
   turnaroundLabel: string;
   estimateLabel: string;

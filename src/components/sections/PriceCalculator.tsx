@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import type { PricingContent } from "@/content/schema";
 import { pricingTable, type PricingRow } from "@/content/pricing-data";
 import type { Locale } from "@/lib/locale";
+import Highlight from "@/components/ui/Highlight";
 import HashLink from "@/components/ui/HashLink";
 import { fieldInputClass } from "@/components/ui/Field";
 import { CheckIcon, WhatsAppIcon } from "@/components/ui/icons";
@@ -62,7 +63,9 @@ export default function PriceCalculator({ pricing, locale }: { pricing: PricingC
   const c = pricing.calculator;
   const [service, setService] = useState<Service>("formatting");
   const [documentType, setDocumentType] = useState(c.documentTypes[0]);
-  const [quantity, setQuantity] = useState("");
+  // Kept per service: pages must never carry over as words, or the price is wrong.
+  const [quantities, setQuantities] = useState<Record<Service, string>>({ formatting: "", proofreading: "" });
+  const quantity = quantities[service];
   // Set when the visitor edits the form, so the static HTML never holds a build-time date.
   const [now, setNow] = useState(0);
   const [tierIndex, setTierIndex] = useState(2); // 14 days, a common middle choice
@@ -84,14 +87,14 @@ export default function PriceCalculator({ pricing, locale }: { pricing: PricingC
       : { tabOn: "bg-copper-500 text-white", total: "text-copper-700" };
 
   const serviceName = service === "formatting" ? c.formattingTab : c.proofreadingTab;
-  const qtyLabel = service === "formatting" ? c.pagesLabel : c.wordsLabel;
+  const qtyUnit = service === "formatting" ? c.pagesUnit : c.wordsUnit;
 
   function sendToWhatsApp() {
     const message = `${c.whatsappIntro}
 
 ${c.messageLabels.service}: ${serviceName}
 ${c.messageLabels.documentType}: ${documentType}
-${c.messageLabels.quantity}: ${qty.toLocaleString("en-MY")} (${qtyLabel})
+${c.messageLabels.quantity}: ${qty.toLocaleString("en-MY")} ${qtyUnit.toLowerCase()}
 ${c.messageLabels.turnaround}: ${tier.turnaround}
 ${c.messageLabels.readyBy}: ${formatReadyBy(row, Date.now(), locale, c.readyByTimePrefix)}
 ${c.messageLabels.estimate}: ${formatRm(estimate)}`;
@@ -143,7 +146,11 @@ ${c.messageLabels.estimate}: ${formatRm(estimate)}`;
             </div>
             <div>
               <label htmlFor={qtyId} className="mb-1.5 block text-sm font-medium text-ink-800">
-                {qtyLabel}
+                {c.quantityLead}{" "}
+                {/* The key redraws the marker stroke whenever the unit changes. */}
+                <Highlight key={service} color={service === "formatting" ? "teal" : "copper"} className="font-semibold">
+                  {qtyUnit}
+                </Highlight>
               </label>
               <input
                 id={qtyId}
@@ -153,7 +160,7 @@ ${c.messageLabels.estimate}: ${formatRm(estimate)}`;
                 placeholder={service === "formatting" ? c.pagesPlaceholder : c.wordsPlaceholder}
                 value={quantity}
                 onChange={(e) => {
-                  setQuantity(e.target.value);
+                  setQuantities((q) => ({ ...q, [service]: e.target.value }));
                   setNow(Date.now());
                 }}
                 className={fieldInputClass}
