@@ -15,11 +15,13 @@ export default function LanguageSwitcher({
 }) {
   const pathname = usePathname() ?? `/${locale}`;
   const rest = pathname.split("/").slice(2).join("/");
+  // Guides are Bahasa Melayu only, so switching language there goes home.
+  const msOnly = rest.startsWith("panduan");
 
   return (
     <div className={`flex items-center gap-1 rounded-full p-1 neu-inset-sm text-sm ${className}`} aria-label={label}>
       {locales.map((l) => {
-        const href = `/${l}${rest ? `/${rest}` : ""}`;
+        const href = `/${l}${rest && !(msOnly && l !== "ms") ? `/${rest}` : ""}`;
         const active = l === locale;
         return (
           <Link

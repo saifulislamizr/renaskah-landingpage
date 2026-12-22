@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { handleHashClick } from "@/lib/scrollToHash";
+import { resolveHomeHash } from "@/lib/homeHash";
 
 type Variant = "primary" | "secondary" | "whatsapp" | "ghost" | "outlineLight";
 type Size = "md" | "lg";
@@ -40,6 +42,7 @@ type ButtonAsButton = CommonProps &
 type ButtonProps = ButtonAsLink | ButtonAsButton;
 
 export default function Button(props: ButtonProps) {
+  const pathname = usePathname();
   // Take the styling props out first, so spreading the remaining DOM
   // attributes can never overwrite the computed className.
   const { variant = "primary", size = "md", icon, className = "", children, ...domProps } = props;
@@ -58,14 +61,15 @@ export default function Button(props: ButtonProps) {
     }
 
     if (href.startsWith("#")) {
+      const target = resolveHomeHash(href, pathname);
       return (
         <a
-          href={href}
+          href={target}
           {...rest}
           className={classes}
           onClick={(e) => {
             onClick?.(e);
-            handleHashClick(e, href);
+            if (target.startsWith("#")) handleHashClick(e, target);
           }}
         >
           {icon}

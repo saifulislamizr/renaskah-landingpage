@@ -22,7 +22,8 @@ export type WhatsAppSource =
   | "final-cta"
   | "borang-proofreading"
   | "borang-formatting"
-  | "kalkulator";
+  | "kalkulator"
+  | "panduan";
 
 const REF_PATTERN = /\(Ref: web-([a-z-]+)\)/;
 

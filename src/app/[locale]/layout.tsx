@@ -10,6 +10,7 @@ import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import WhatsAppClickTracker from "@/components/layout/WhatsAppClickTracker";
 import Script from "next/script";
 import { GA_ID } from "@/lib/analytics";
+import { SITE_URL, OG_IMAGE } from "@/lib/site";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -27,7 +28,6 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-const SITE_URL = "https://renaskah.com";
 
 export async function generateMetadata(
   props: LayoutProps<"/[locale]">
@@ -47,7 +47,6 @@ export async function generateMetadata(
       template: `%s | Renaskah`,
     },
     description: content.seo.description,
-    keywords: content.seo.keywords,
     alternates: {
       canonical: `${SITE_URL}/${locale}`,
       languages: { ...languageAlternates, "x-default": `${SITE_URL}/ms` },
@@ -59,11 +58,13 @@ export async function generateMetadata(
       siteName: "Renaskah",
       locale: locale === "ms" ? "ms_MY" : "en_MY",
       type: "website",
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: content.seo.title,
       description: content.seo.description,
+      images: [OG_IMAGE.url],
     },
     robots: {
       index: true,
