@@ -106,6 +106,10 @@ function Body() {
           Buka tesis dalam Microsoft Word dan pergi ke <strong>Review &gt; Word Count</strong>. Catat jumlah perkataan dan
           muka surat.
         </li>
+        <li>
+          Word Count mengira senarai rujukan sekali. Highlight bahagian rujukan untuk tengok jumlah perkataannya,
+          kemudian tolak daripada jumlah keseluruhan.
+        </li>
         <li>Tentukan bila anda perlukan naskah siap. Tolak beberapa hari untuk anda semak semula sebelum hantar.</li>
         <li>Darab jumlah perkataan dengan kadar proofreading, atau jumlah muka surat dengan kadar formatting.</li>
       </ol>
@@ -122,6 +126,7 @@ function Body() {
       <p>Yang tidak termasuk:</p>
       <ul>
         <li>Formatting dan susun atur. Ini servis berasingan.</li>
+        <li>Format senarai rujukan dan sitasi. Ini dibuat di bawah servis formatting.</li>
         <li>Semakan fakta atau data kajian.</li>
         <li>Penulisan semula secara menyeluruh.</li>
       </ul>
@@ -141,8 +146,8 @@ function Body() {
           senarai kandungan.
         </li>
         <li>
-          <strong>Tanya bahagian mana yang perlu.</strong> Senarai rujukan dan lampiran mungkin tak perlu dikira sekali.
-          Nyatakan bahagian yang anda mahu disemak semasa minta sebut harga.
+          <strong>Tolak senarai rujukan.</strong> Untuk proofreading, senarai rujukan tidak dikira. Format rujukan
+          dikemaskan di bawah servis formatting. Lampiran hanya dikira kalau anda mahu ia disemak.
         </li>
       </ul>
     </>
