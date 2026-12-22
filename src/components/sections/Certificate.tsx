@@ -3,11 +3,11 @@ import type { SiteContent } from "@/content/schema";
 import HighlightedText from "@/components/ui/HighlightedText";
 import { CheckIcon } from "@/components/ui/icons";
 
-const SAMPLE_SRC = "/images/sijil/contoh-sijil-proofreading.jpg";
+const SAMPLE_SRC = "/images/sijil/contoh-sijil.jpg";
 
 /**
  * The certificate that comes with a finished job. The image is a
- * watermarked sample without a client name or signature; never swap in
+ * watermarked sample with placeholder names and a made-up signature; never swap in
  * a real client's certificate.
  */
 export default function Certificate({ content }: { content: SiteContent }) {
