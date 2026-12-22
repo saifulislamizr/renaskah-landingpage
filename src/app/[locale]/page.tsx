@@ -7,6 +7,7 @@ import TrustBar from "@/components/sections/TrustBar";
 import ProblemSection from "@/components/sections/ProblemSection";
 import ServiceSection from "@/components/sections/ServiceSection";
 import BeforeAfter from "@/components/sections/BeforeAfter";
+import Certificate from "@/components/sections/Certificate";
 import UniversityExperience from "@/components/sections/UniversityExperience";
 import Testimonials from "@/components/sections/Testimonials";
 import Pricing from "@/components/sections/Pricing";
@@ -29,9 +30,10 @@ export default async function HomePage(props: PageProps<"/[locale]">) {
       <ServiceSection content={content.formatting} tags={content.documentTypeOptions} />
       <ServiceSection content={content.proofreading} tags={content.documentTypeOptions} />
       <BeforeAfter content={content} />
+      <Certificate content={content} />
       <UniversityExperience content={content} />
       <Testimonials content={content} />
-      <Pricing content={content} />
+      <Pricing content={content} locale={locale} />
       <QuoteForm content={content} />
       <HowItWorks content={content} />
       <Faq content={content} />

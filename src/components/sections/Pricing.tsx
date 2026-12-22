@@ -1,4 +1,5 @@
 import type { SiteContent } from "@/content/schema";
+import type { Locale } from "@/lib/locale";
 import SectionHeading from "@/components/ui/SectionHeading";
 import HighlightedText from "@/components/ui/HighlightedText";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -6,7 +7,7 @@ import PricingTable from "./PricingTable";
 import PriceCalculator from "./PriceCalculator";
 import PricingTableCombined from "./PricingTableCombined";
 
-export default function Pricing({ content }: { content: SiteContent }) {
+export default function Pricing({ content, locale }: { content: SiteContent; locale: Locale }) {
   const { pricing } = content;
 
   return (
@@ -14,7 +15,7 @@ export default function Pricing({ content }: { content: SiteContent }) {
       <div className="container-page">
         <SectionHeading eyebrow={pricing.eyebrow} title={<HighlightedText line={pricing.title} />} intro={pricing.intro} align="center" />
 
-        <PriceCalculator pricing={pricing} />
+        <PriceCalculator pricing={pricing} locale={locale} />
 
         <div className="sm:hidden">
           <PricingTableCombined pricing={pricing} />

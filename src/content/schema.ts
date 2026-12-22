@@ -159,6 +159,16 @@ export interface BeforeAfterContent {
   viewer: PdfViewerChrome;
 }
 
+export interface CertificateContent {
+  title: HighlightedLine;
+  body: string;
+  detailsTitle: string;
+  details: string[];
+  imageAlt: string;
+  caption: string;
+  enlargeLabel: string;
+}
+
 export interface PricingTier {
   turnaround: string;
   rate: string;
@@ -193,6 +203,8 @@ export interface PriceCalculatorContent {
   intro: string;
   formattingTab: string;
   proofreadingTab: string;
+  documentTypeLabel: string;
+  documentTypes: string[];
   pagesLabel: string;
   pagesPlaceholder: string;
   wordsLabel: string;
@@ -201,12 +213,18 @@ export interface PriceCalculatorContent {
   estimateLabel: string;
   depositLabel: string;
   emptyEstimate: string;
+  readyByLabel: string;
+  /** Used for tiers in hours, before the time of day. */
+  readyByTimePrefix: string;
+  readyByNote: string;
+  /** Short line under the estimate that links to the certificate section. */
+  certificateNote: string;
   note: string;
   ctaLabel: string;
   /** Opening line of the WhatsApp message the calculator sends. */
   whatsappIntro: string;
   /** Labels for the lines of that message. */
-  messageLabels: { service: string; quantity: string; turnaround: string; estimate: string };
+  messageLabels: { service: string; documentType: string; readyBy: string; quantity: string; turnaround: string; estimate: string };
 }
 
 /** Short reassurance list shown next to the deposit note and the quote form. */
@@ -304,6 +322,7 @@ export interface SiteContent {
   formatting: ServiceContent;
   proofreading: ServiceContent;
   beforeAfter: BeforeAfterContent;
+  certificate: CertificateContent;
   universityExperience: UniversityExperienceContent;
   testimonials: TestimonialsContent;
   whyRenaskah: WhyRenaskahContent;
