@@ -4,3 +4,5 @@
 # doesn't run in a static export. This is the static-hosting equivalent:
 # send "/" straight to the default locale.
 / /ms 302
+# Replaced sample certificate; Pages keeps removed files reachable for days.
+/images/sijil/contoh-sijil-proofreading.jpg /images/sijil/contoh-sijil.jpg 301
